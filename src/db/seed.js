@@ -128,8 +128,7 @@ const sampleItems = [
         id: randomUUID(),
         name: "Fishstick",
         type: "tool",
-        description:
-            "It's... a fish, on a stick?",
+        description: "It's... a fish, on a stick?",
         effectType: "mining_speed",
         effectValue: 10,
         power: 4,
@@ -217,8 +216,7 @@ const sampleItems = [
         id: randomUUID(),
         name: "Stopwatch",
         type: "consumable",
-        description:
-            "An edible watch that somehow extends your time.",
+        description: "An edible watch that somehow extends your time.",
         effectType: "time_extend",
         effectValue: 20,
         isSingleUse: true,
@@ -283,7 +281,6 @@ const sampleItems = [
     },
 ];
 
-
 const DEFAULT_STOCK_BY_TYPE = {
     tool: 10,
     consumable: 25,
@@ -296,9 +293,6 @@ const sampleShopTemplates = sampleItems.map((item) => ({
     price: item.price,
     defaultStock: DEFAULT_STOCK_BY_TYPE[item.type] ?? 5,
 }));
-
-
-
 
 const sampleMaps = [
     {
@@ -369,7 +363,6 @@ const sampleMaps = [
     },
 ];
 
-
 const sampleBlocks = [
     {
         id: "block-001",
@@ -427,20 +420,11 @@ const sampleBlocks = [
     },
 ];
 
-
-
 // --- Seed function ---
 
 export const seed = async (db) => {
     await db.insert(items).values(sampleItems);
-    await db.insert(players).values(samplePlayers);
-    await db.insert(runs).values(sampleRuns);
-    await db.insert(inventories).values(sampleInventories);
-    await db.insert(inventoryItems).values(sampleInventoryItems);
     await db.insert(shopTemplates).values(sampleShopTemplates);
-    await db
-        .insert(shopCatalogue)
-        .values(sampleShopCatalogue);
     await db.insert(maps).values(sampleMaps);
     await db.insert(blocks).values(sampleBlocks);
 };
