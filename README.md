@@ -49,8 +49,8 @@ A lightweight HTML/CSS/JS frontend lives in `src/frontend/` and is served automa
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/AY26S1-ST0503/ca2-DameBarking.git
-cd ca2-DameBarking
+git clone https://github.com/DameBarking/space-mining-game.git
+cd space-mining-game
 ```
 
 ### 2. Install dependencies
