@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Mining // Menu</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/common/theme.css" />
+  <link rel="stylesheet" href="css/common/layout.css" />
+  <link rel="stylesheet" href="css/common/tutorial.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="app">
+
+  <!-- ── Top bar ── -->
+  <div class="topbar">
+    <div class="topbar-main">
+      <a class="game-title" href="menu.html"><img src="images/pickaxe.png" class="title-icon" alt="pickaxe"> SPACE MINING</a>
+      <div class="topbar-right">
+        <div class="player-badge" id="player-badge">MINER: ───────</div>
+        <button class="logout-btn" onclick="handleLogout()">LOGOUT</button>
+      </div>
+    </div>
+
+    <!-- Collapsible nav -->
+    <button class="nav-toggle" id="nav-toggle" onclick="toggleNav()">
+      <span class="arrow">▶</span>
+      <span>NAVIGATION MENU</span>
+    </button>
+    <div class="nav-drawer" id="nav-drawer">
+      <div class="nav-links">
+        <button class="nav-link" onclick="window.location.href='history.html'"><img src="images/nav-history.png" class="nav-icon" alt=""> HISTORY</button>
+        <button class="nav-link" onclick="window.location.href='account.html'"><img src="images/nav-account.png" class="nav-icon" alt=""> ACCOUNT</button>
+        <button class="nav-link" onclick="window.location.href='users.html'"><img src="images/nav-users.png" class="nav-icon" alt=""> USERS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Main content ── -->
+  <div class="content">
+
+    <!-- MINER STATS -->
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">▸ MINER STATS</span>
+        <span class="panel-meta" id="stats-updated">LOADING...</span>
+      </div>
+      <div class="panel-body">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">BEST RUN</div>
+            <div class="stat-value" id="stat-best-run">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">TOTAL RUNS</div>
+            <div class="stat-value blue" id="stat-total-runs">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">BLOCKS MINED</div>
+            <div class="stat-value green" id="stat-blocks">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">LIFETIME <span class="btc">₿</span></div>
+            <div class="stat-value purple" id="stat-money">-</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RUNS -->
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">▸ RUNS</span>
+        <span class="panel-meta" id="run-count-label">-</span>
+      </div>
+      <div class="panel-body runs-body">
+        <div class="runs-scroller" id="runs-scroller">
+          <div class="runs-loading">LOADING RUNS...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEADERBOARD -->
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">▸ LEADERBOARD</span>
+      </div>
+      <div class="panel-body">
+        <div class="lb-controls">
+          <button class="lb-filter active" id="filter-days" onclick="setLbFilter('days')">DAYS SURVIVED</button>
+          <button class="lb-filter" id="filter-blocks" onclick="setLbFilter('blocks')">BLOCKS MINED</button>
+          <button class="lb-filter" id="filter-money" onclick="setLbFilter('money')">LIFETIME <span class="btc">₿</span></button>
+        </div>
+        <div id="lb-content">
+          <div class="lb-loading">FETCHING SCORES...</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- .content -->
+</div><!-- .app -->
+
+<script src="js/background.js" defer></script>
+<script src="js/common/api.js" defer></script>
+<script src="js/common/layout.js" defer></script>
+<script src="js/common/runs.js" defer></script>
+<script src="js/menu.js" defer></script>
+<script src="js/common/tutorial.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Mining // Descend</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/common/theme.css" />
+  <link rel="stylesheet" href="css/common/dock.css" />
+  <link rel="stylesheet" href="css/common/tooltip.css" />
+  <link rel="stylesheet" href="css/common/item-card.css" />
+  <link rel="stylesheet" href="css/common/tutorial.css" />
+  <link rel="stylesheet" href="css/map.css" />
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="mine-app">
+  <div class="view-only-banner" id="view-only-banner">
+    VIEWING PAST SESSION - READ ONLY, MINING DISABLED
+  </div>
+
+  <div class="hud">
+    <div class="hud-stat">
+      <img src="images/hud-timer.png" alt="Timer" class="hud-icon"
+           onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'hud-icon-fallback',textContent:'⏱'}))">
+      <span class="hud-value" id="hud-timer">--:--</span>
+    </div>
+    <div class="hud-stat hud-day">
+      <span class="hud-label">DAY</span>
+      <span class="hud-value" id="hud-day">-</span>
+    </div>
+    <div class="hud-stat">
+      <img src="images/hud-energy.png" alt="Energy" class="hud-icon"
+           onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'hud-icon-fallback',textContent:'⚡'}))">
+      <div class="energy-bar" id="hud-energy-bar">
+        <div class="energy-bar-fill" id="hud-energy-fill"></div>
+        <span class="energy-bar-value" id="hud-energy">--</span>
+      </div>
+    </div>
+    <div class="hud-stat">
+      <img src="images/hud-money.png" alt="Money" class="hud-icon"
+           onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'hud-icon-fallback',textContent:'₿'}))">
+      <span class="hud-value" id="hud-money">0</span>
+    </div>
+    <div class="hud-stat hud-buff" id="hud-buff" style="display: none;">
+      <img class="hud-buff-icon" id="hud-buff-icon" alt=""
+           onerror="handleItemIconError(this)">
+      <span class="hud-value" id="hud-buff-timer">0:00</span>
+    </div>
+    <div class="hud-stat hud-blocks">
+      <span class="hud-label">BLOCKS</span>
+      <span class="hud-value" id="hud-blocks">0</span>
+    </div>
+  </div>
+
+  <div class="mine-viewport">
+    <div class="mine-scroller" id="mine-scroller">
+      <div class="mine-grid" id="mine-grid"></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="floating-dock">
+  <button class="float-btn" id="inventory-btn" onclick="openInventoryModal()" title="Open inventory">
+    <img src="images/inventory-button.png" alt="Inventory" class="float-btn-img"
+         onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'float-btn-img-fallback',textContent:'🎒'}))">
+    <span class="float-btn-label">ITEMS</span>
+  </button>
+
+  <button class="float-btn float-btn-quit" id="quit-btn" onclick="openQuitModal()" title="Quit to menu">
+    <img src="images/quit-button.png" alt="Quit" class="float-btn-img"
+         onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'float-btn-quit-icon',textContent:'✕'}))">
+    <span class="float-btn-label">QUIT</span>
+  </button>
+</div>
+
+<div class="quit-overlay" id="inventory-overlay" onclick="if(event.target===this) closeInventoryModal()">
+  <div class="quit-modal inventory-modal" id="inventory-modal">
+    <div class="quit-modal-title">INVENTORY</div>
+    <div class="inventory-modal-body">
+      <div class="inventory-grid" id="map-inventory-grid">
+        <div class="inv-loading">LOADING...</div>
+      </div>
+    </div>
+    <div class="quit-modal-actions">
+      <button class="quit-modal-btn quit-modal-cancel" onclick="closeInventoryModal()">CLOSE</button>
+    </div>
+  </div>
+</div>
+
+<div class="item-tooltip" id="item-tooltip"
+     onmouseenter="cancelHideTooltip()" onmouseleave="hideTooltip()"></div>
+
+<div class="mine-toast" id="mine-toast"></div>
+
+<div class="modal-layer" id="error-overlay">
+  <div class="modal-box">
+    <div class="modal-title modal-title-danger">DESCENT FAILED</div>
+    <div class="modal-body" id="error-modal-body">Something went wrong.</div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-confirm" id="error-back-btn">BACK TO SURFACE</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-layer" id="results-overlay">
+  <div class="modal-box">
+    <div class="modal-title" id="results-title">DIVE COMPLETE</div>
+    <div class="modal-body">
+      <div class="results-grid">
+        <div class="results-row"><span>BLOCKS MINED</span><span id="results-blocks">0</span></div>
+        <div class="results-row"><span>MONEY COLLECTED</span><span><span id="results-money">₿0</span><span class="results-bonus" id="results-money-bonus"></span></span></div>
+        <div class="results-row"><span>ENERGY LEFT</span><span id="results-energy">0</span></div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-confirm" id="results-back-btn">RETURN TO SURFACE</button>
+    </div>
+  </div>
+</div>
+
+<div class="loading-overlay" id="loading-overlay">
+  <div class="loading-cover" id="loading-cover">
+    <div class="loading-text">LOADING...</div>
+  </div>
+</div>
+
+<script>
+  window.QUIT_TARGET = "game.html";
+  window.QUIT_MODAL_CONFIG = {
+    title: "ABORT DIVE?",
+    body: "You'll return to the surface. Your session stays open down here - you can pick up where you left off, or restart, next time you descend.",
+    confirmLabel: "LEAVE TO SURFACE",
+  };
+</script>
+<script src="js/background.js" defer></script>
+<script src="js/common/api.js" defer></script>
+<script src="js/common/dock.js" defer></script>
+<script src="js/common/tooltip.js" defer></script>
+<script src="js/common/items.js" defer></script>
+<script src="js/common/toast.js" defer></script>
+<script src="js/map.js" defer></script>
+<script src="js/common/tutorial.js" defer></script>
+</body>
+</html>

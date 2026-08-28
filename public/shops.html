@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Mining // Shop</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/common/theme.css" />
+  <link rel="stylesheet" href="css/common/dock.css" />
+  <link rel="stylesheet" href="css/common/tooltip.css" />
+  <link rel="stylesheet" href="css/common/item-card.css" />
+  <link rel="stylesheet" href="css/common/tutorial.css" />
+  <link rel="stylesheet" href="css/shops.css" />
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="app">
+
+  <!-- ── Minimal top bar: no game name, no nav menu — gameplay screens are isolated ── -->
+  <div class="topbar">
+    <div class="topbar-main">
+      <div class="player-badge" id="player-badge">MINER: ───────</div>
+      <div class="topbar-right">
+        <div class="run-money-badge" id="run-money-badge"><span class="btc">₿</span>-</div>
+        <button class="logout-btn" onclick="handleLogout()">LOGOUT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Shop scene: building art swaps per category ── -->
+  <div class="shop-scene" id="shop-scene">
+
+    <!-- Building artwork: scaled to fit fully above the shelf, never cropped -->
+    <div class="shop-building">
+      <img id="shop-building-img" src="" alt="Shop building"
+           onerror="this.style.display='none'" onload="this.style.display=''" />
+    </div>
+
+    <!-- Left category selector -->
+    <div class="category-selector">
+      <div class="category-selector-title">▸ CATEGORIES</div>
+      <button class="category-btn filter-tab-hover-active active" data-category="tool" onclick="selectCategory('tool')">
+        <img class="cat-icon" src="images/categories/tool.png" alt=""
+             onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'cat-icon-fallback',textContent:'🔧'}))">
+        <span>TOOLS</span>
+      </button>
+      <button class="category-btn filter-tab-hover-active" data-category="consumable" onclick="selectCategory('consumable')">
+        <img class="cat-icon" src="images/categories/consumable.png" alt=""
+             onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'cat-icon-fallback',textContent:'🧪'}))">
+        <span>CONSUMABLES</span>
+      </button>
+      <button class="category-btn filter-tab-hover-active" data-category="upgrade" onclick="selectCategory('upgrade')">
+        <img class="cat-icon" src="images/categories/upgrade.png" alt=""
+             onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'cat-icon-fallback',textContent:'⚡'}))">
+        <span>UPGRADES</span>
+      </button>
+    </div>
+
+    <!-- Bottom shelf: 2 rows of items for the selected category -->
+    <div class="shop-shelf">
+      <div class="shelf-head">
+        <span class="shelf-title" id="shelf-title">▸ TOOLS FOR SALE</span>
+        <input type="text" class="shelf-search" id="shelf-search" placeholder="SEARCH..."
+               oninput="handleShopSearch(this.value)" />
+        <span class="shelf-meta" id="shelf-meta">LOADING...</span>
+      </div>
+      <div class="shelf-grid" id="shelf-grid">
+        <div class="shelf-loading">LOADING SHOP...</div>
+      </div>
+    </div>
+
+  </div><!-- .shop-scene -->
+
+</div><!-- .app -->
+
+<!-- ── Purchase feedback toast ── -->
+<div class="shop-toast" id="shop-toast"></div>
+
+<div class="item-tooltip" id="item-tooltip"
+     onmouseenter="cancelHideTooltip()" onmouseleave="hideTooltip()"></div>
+
+<!-- ── Floating dock: bottom-left — GAME / ITEMS / QUIT ── -->
+<div class="floating-dock">
+  <button class="float-btn" id="game-btn" onclick="goToGame()" title="Back to game">
+    <img src="images/game-button.png" alt="Game" class="float-btn-img"
+         onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'float-btn-img-fallback',textContent:'🎮'}))">
+    <span class="float-btn-label">GAME</span>
+  </button>
+
+  <button class="float-btn" id="inventory-btn" onclick="goToInventory()" title="Go to inventory">
+    <img src="images/inventory-button.png" alt="Inventory" class="float-btn-img"
+         onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'float-btn-img-fallback',textContent:'🎒'}))">
+    <span class="float-btn-label">ITEMS</span>
+  </button>
+
+  <button class="float-btn float-btn-quit" id="quit-btn" onclick="openQuitModal()" title="Quit to menu">
+    <img src="images/quit-button.png" alt="Quit" class="float-btn-img"
+         onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'float-btn-quit-icon',textContent:'✕'}))">
+    <span class="float-btn-label">QUIT</span>
+  </button>
+</div>
+
+<script src="js/background.js" defer></script>
+<script src="js/common/api.js" defer></script>
+<script src="js/common/dock.js" defer></script>
+<script src="js/common/tooltip.js" defer></script>
+<script src="js/common/items.js" defer></script>
+<script src="js/common/toast.js" defer></script>
+<script src="js/common/blocks.js" defer></script>
+<script src="js/shops.js" defer></script>
+<script src="js/common/tutorial.js" defer></script>
+</body>
+</html>

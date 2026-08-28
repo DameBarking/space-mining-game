@@ -1,0 +1,67 @@
+.inventory-scene {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    padding: 20px;
+    max-width: 80%;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.inventory-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    width: 100%;
+    background: var(--panel);
+    border: 3px solid var(--panel-border);
+    box-shadow:
+        inset 2px 2px 0 var(--panel-border-light),
+        inset -2px -2px 0 #0a0a18,
+        0 0 20px rgba(10, 10, 26, 0.7);
+}
+
+.inv-filter-row {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--panel-border);
+    flex: 0 0 auto;
+    overflow-x: auto;
+}
+
+.inv-filter-btn {
+    background: #0d0d22;
+    border: 2px solid var(--panel-border);
+    color: var(--text);
+    font-family: var(--pixel);
+    font-size: 8px;
+    letter-spacing: 1px;
+    padding: 8px 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+        border-color 0.15s,
+        color 0.15s,
+        background 0.15s;
+}
+
+.inv-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.item-tooltip {
+    width: 230px;
+}
+
+@media (max-width: 700px) {
+    .inventory-scene {
+        max-width: 100%;
+        padding: 12px;
+    }
+    .item-tooltip {
+        width: 180px;
+    }
+}

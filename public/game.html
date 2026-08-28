@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Mining // Descend</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/common/theme.css" />
+  <link rel="stylesheet" href="css/common/dock.css" />
+  <link rel="stylesheet" href="css/common/run-detail.css" />
+  <link rel="stylesheet" href="css/common/tutorial.css" />
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="app">
+
+  <!-- ── Minimal top bar: no game name, no nav menu ── -->
+  <div class="topbar">
+    <div class="topbar-main">
+      <div class="player-badge" id="player-badge">MINER: ───────</div>
+      <div class="topbar-right">
+        <button class="logout-btn" onclick="handleLogout()">LOGOUT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Main content ── -->
+  <div class="content">
+
+    <!-- TOP HALF: map select -->
+    <div class="top-half">
+
+      <div class="panel map-panel">
+        <div class="panel-head">
+          <span class="panel-title">▸ SELECT MAP</span>
+          <span class="panel-meta" id="maps-meta">LOADING...</span>
+        </div>
+        <div class="panel-body maps-body">
+          <div class="maps-scroller" id="maps-scroller">
+            <div class="maps-loading">LOADING MAPS...</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- .top-half -->
+
+    <!-- BOTTOM HALF: current run stats -->
+    <div class="bottom-half">
+      <div class="panel stats-panel">
+        <div class="panel-head">
+          <span class="panel-title">▸ CURRENT RUN STATS</span>
+          <span class="panel-meta" id="run-updated">LOADING...</span>
+        </div>
+        <div class="panel-body">
+          <div class="run-stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">DAY</div>
+              <div class="stat-value" id="stat-day">-</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">DAYS TILL QUOTA</div>
+              <div class="stat-value gold" id="stat-quota-days">-</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">LEVEL</div>
+              <div class="stat-value blue" id="stat-level">-</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">XP TO NEXT LEVEL</div>
+              <div class="stat-value blue" id="stat-xp">-</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">MONEY</div>
+              <div class="stat-value gold" id="stat-money"><span class="btc">₿</span>-</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">LIFETIME <span class="btc">₿</span></div>
+              <div class="stat-value yellow" id="stat-lifetime-money">-</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">BLOCKS MINED</div>
+              <div class="stat-value green" id="stat-blocks">-</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">MAX ENERGY</div>
+              <div class="stat-value purple" id="stat-max-energy">-</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">EQUIPPED TOOL</div>
+              <div class="stat-value" id="stat-tool">-</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">STATUS</div>
+              <div class="stat-value green" id="stat-status">-</div>
+            </div>
+          </div>
+          <div class="quota-banner" id="quota-banner" style="display:none;">
+            QUOTA DUE NEXT DIVE. MEET IT OR THE RUN ENDS
+          </div>
+        </div>
+      </div>
+    </div><!-- .bottom-half -->
+
+    <div class="sessions-half">
+      <div class="panel sessions-panel">
+        <div class="panel-head">
+          <span class="panel-title">▸ PAST SESSIONS</span>
+          <span class="panel-meta" id="sessions-meta">LOADING...</span>
+        </div>
+        <div class="panel-body">
+          <div id="game-sessions-log">
+            <div class="history-loading">LOADING SESSIONS...</div>
+          </div>
+        </div>
+      </div>
+    </div><!-- .sessions-half -->
+
+  </div><!-- .content -->
+</div><!-- .app -->
+
+<!-- ── Floating dock: bottom-left, isolated from the main layout ── -->
+<div class="floating-dock">
+  <button class="float-btn" id="shop-btn" onclick="goToShop()" title="Go to shop">
+    <img src="images/shop-button.png" alt="Shop" class="float-btn-img"
+         onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'float-btn-img-fallback',textContent:'🛒'}))">
+    <span class="float-btn-label">SHOP</span>
+  </button>
+
+  <button class="float-btn" id="inventory-btn" onclick="goToInventory()" title="Go to inventory">
+    <img src="images/inventory-button.png" alt="Inventory" class="float-btn-img"
+         onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'float-btn-img-fallback',textContent:'🎒'}))">
+    <span class="float-btn-label">ITEMS</span>
+  </button>
+
+  <button class="float-btn float-btn-quit" id="quit-btn" onclick="openQuitModal()" title="Quit to menu">
+    <img src="images/quit-button.png" alt="Quit" class="float-btn-img"
+         onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'float-btn-quit-icon',textContent:'✕'}))">
+    <span class="float-btn-label">QUIT</span>
+  </button>
+</div>
+
+<script src="js/background.js" defer></script>
+<script src="js/common/api.js" defer></script>
+<script src="js/common/dock.js" defer></script>
+<script src="js/common/blocks.js" defer></script>
+<script src="js/common/runs.js" defer></script>
+<script src="js/game.js" defer></script>
+<script src="js/common/tutorial.js" defer></script>
+</body>
+</html>

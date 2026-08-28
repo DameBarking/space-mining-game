@@ -1,0 +1,331 @@
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+@media (max-width: 600px) {
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.runs-body {
+    padding: 16px 0 16px 16px;
+}
+
+.runs-scroller {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: visible;
+    padding-bottom: 10px;
+    padding-right: 16px;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--panel-border) transparent;
+}
+
+.runs-scroller::-webkit-scrollbar {
+    height: 4px;
+}
+.runs-scroller::-webkit-scrollbar-track {
+    background: transparent;
+}
+.runs-scroller::-webkit-scrollbar-thumb {
+    background: var(--panel-border);
+}
+
+.run-card {
+    flex: 0 0 auto;
+    width: 200px;
+    aspect-ratio: 4 / 3;
+    background: #070712;
+    border: 2px solid var(--panel-border);
+    box-shadow: inset 1px 1px 0 #000;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    cursor: pointer;
+    transition:
+        border-color 0.15s,
+        box-shadow 0.15s;
+    position: relative;
+    overflow: hidden;
+}
+
+.run-card:hover {
+    border-color: var(--energy);
+    box-shadow:
+        inset 1px 1px 0 #000,
+        0 0 10px rgba(79, 195, 247, 0.2);
+}
+
+.run-card.is-active {
+    border-color: var(--success);
+    box-shadow:
+        inset 1px 1px 0 #000,
+        0 0 10px rgba(68, 255, 136, 0.15);
+}
+
+.run-card.is-active:hover {
+    box-shadow:
+        inset 1px 1px 0 #000,
+        0 0 16px rgba(68, 255, 136, 0.3);
+}
+
+.run-card.is-ended {
+    border-color: var(--text-dim);
+    opacity: 0.7;
+}
+
+.run-card.new-run {
+    border: 2px dashed var(--panel-border);
+    background: transparent;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    opacity: 0.6;
+    transition:
+        opacity 0.15s,
+        border-color 0.15s;
+}
+
+.run-card.new-run:hover {
+    opacity: 1;
+    border-color: var(--energy);
+    box-shadow: none;
+}
+
+.new-run-plus {
+    font-family: var(--pixel);
+    font-size: 33px;
+    color: var(--energy);
+    line-height: 1;
+}
+
+.new-run-label {
+    font-family: var(--pixel);
+    font-size: 8px;
+    color: var(--energy);
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.card-status-badge {
+    font-family: var(--pixel);
+    font-size: 7px;
+    padding: 2px 5px;
+    letter-spacing: 1px;
+}
+
+.card-status-badge.active {
+    color: var(--success);
+    border: 1px solid var(--success);
+}
+.card-status-badge.ended {
+    color: var(--text-dim);
+    border: 1px solid var(--text-dim);
+}
+
+.card-stats {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    justify-content: center;
+}
+
+.card-stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 14px;
+}
+
+.card-stat-key {
+    font-family: var(--pixel);
+    font-size: 7px;
+    color: var(--text-dim);
+}
+
+.card-stat-val {
+    font-family: var(--pixel);
+    font-size: 9px;
+    color: var(--text);
+}
+
+.card-stat-val.gold {
+    color: var(--gold);
+}
+.card-stat-val.green {
+    color: var(--success);
+}
+.card-stat-val.blue {
+    color: var(--energy);
+}
+
+.card-footer {
+    margin-top: 8px;
+}
+
+.card-header-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.card-delete-btn {
+    background: none;
+    border: none;
+    color: var(--danger);
+    opacity: 0.55;
+    cursor: pointer;
+    font-size: 11px;
+    line-height: 1;
+    padding: 0;
+    transition: opacity 0.1s;
+}
+
+.card-delete-btn:hover {
+    opacity: 1;
+}
+
+.card-play-btn {
+    width: 100%;
+    font-size: 8px;
+    padding: 6px;
+}
+
+.card-quota-warn {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 68, 68, 0.12);
+    border-bottom: 1px solid rgba(255, 68, 68, 0.4);
+    font-family: var(--pixel);
+    font-size: 7px;
+    color: var(--danger);
+    text-align: center;
+    padding: 3px;
+    letter-spacing: 1px;
+}
+
+.lb-controls {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.lb-filter {
+    flex: 1;
+    background: #070712;
+    border: 2px solid var(--panel-border);
+    color: var(--energy);
+    font-family: var(--pixel);
+    font-size: 8px;
+    padding: 6px 8px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition:
+        border-color 0.1s,
+        background 0.1s;
+}
+
+.lb-filter.active {
+    border-color: var(--gold);
+    background: #1a1a00;
+    color: var(--gold);
+}
+
+.lb-filter:hover:not(.active) {
+    border-color: var(--energy);
+}
+
+.lb-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.lb-table thead tr {
+    border-bottom: 2px solid var(--panel-border);
+}
+
+.lb-table th {
+    font-family: var(--pixel);
+    font-size: 7px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    padding: 6px 8px;
+    text-align: left;
+}
+
+.lb-table th:last-child,
+.lb-table td:last-child {
+    text-align: right;
+}
+
+.lb-table tbody tr {
+    border-bottom: 1px solid #1a1a3e;
+    transition: background 0.1s;
+}
+
+.lb-table tbody tr:hover {
+    background: rgba(79, 195, 247, 0.04);
+}
+
+.lb-table td {
+    padding: 8px;
+    font-size: 15px;
+    color: var(--text);
+}
+
+.lb-rank {
+    font-family: var(--pixel);
+    font-size: 9px;
+    width: 36px;
+}
+.lb-rank.r1 {
+    color: var(--gold);
+    text-shadow: 0 0 6px rgba(245, 200, 66, 0.5);
+}
+.lb-rank.r2 {
+    color: #c0c0c0;
+}
+.lb-rank.r3 {
+    color: #cd7f32;
+}
+.lb-rank.r4,
+.lb-rank.r5 {
+    color: var(--energy);
+}
+.lb-rank.other {
+    color: var(--text-dim);
+}
+
+.lb-name {
+    color: var(--energy);
+}
+.lb-name.is-you {
+    color: var(--success);
+}
+.lb-name.is-you::after {
+    content: " ◄";
+    font-size: 11px;
+}
+
+.lb-score {
+    font-family: var(--pixel);
+    font-size: 10px;
+    color: var(--gold);
+}
+
+.rank-icon {
+    width: 21px;
+    height: 21px;
+    object-fit: contain;
+    vertical-align: middle;
+    image-rendering: pixelated;
+}

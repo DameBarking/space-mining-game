@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Mining // Login</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="login-wrapper">
+  <div class="game-logo">
+    <h1><img src="images/pickaxe.png" class="title-icon" alt="pickaxe"> UNTITLED SPACE MINING</h1>
+    <div class="subtitle">a CA2 project</div>
+    <svg class="ore-row" width="90" height="10" viewBox="0 0 90 10">
+      <rect x="0"  y="2" width="8" height="8" fill="#4fc3f7"/>
+      <rect x="12" y="0" width="8" height="8" fill="#f5c842"/>
+      <rect x="24" y="3" width="6" height="6" fill="#8a44ff"/>
+      <rect x="34" y="1" width="7" height="7" fill="#ff6644"/>
+      <rect x="45" y="2" width="8" height="8" fill="#44ff88"/>
+      <rect x="57" y="0" width="8" height="8" fill="#f5c842"/>
+      <rect x="69" y="3" width="6" height="6" fill="#4fc3f7"/>
+      <rect x="79" y="1" width="7" height="7" fill="#8a44ff"/>
+    </svg>
+  </div>
+
+  <div class="panel">
+    <div class="tab-bar">
+      <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">LOGIN</button>
+      <button class="tab-btn" id="tab-register" onclick="switchTab('register')">REGISTER</button>
+    </div>
+
+    <!-- Login form -->
+    <div class="form-panel active" id="panel-login">
+      <div class="error-msg" id="login-error">INVALID CREDENTIALS. TRY AGAIN.</div>
+      <div class="field-group">
+        <label class="field-label" for="login-username">USERNAME</label>
+        <input class="field-input" id="login-username" type="text" placeholder="miner_x99" autocomplete="username" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="login-password">PASSWORD</label>
+        <input class="field-input" id="login-password" type="password" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+      <button class="btn-primary" id="login-btn" onclick="handleLogin()">▶ LAUNCH</button>
+    </div>
+
+    <!-- Register form -->
+    <div class="form-panel" id="panel-register">
+      <div class="error-msg" id="register-error">USERNAME ALREADY TAKEN.</div>
+      <div class="field-group">
+        <label class="field-label" for="reg-username">CHOOSE USERNAME</label>
+        <input class="field-input" id="reg-username" type="text" placeholder="miner_x99" autocomplete="username" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="reg-email">EMAIL</label>
+        <input class="field-input" id="reg-email" type="email" placeholder="you@station.net" autocomplete="email" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="reg-password">CREATE PASSWORD</label>
+        <input class="field-input" id="reg-password" type="password" placeholder="••••••••" autocomplete="new-password" />
+      </div>
+      <button class="btn-primary" id="register-btn" onclick="handleRegister()">▶ CREATE MINER</button>
+    </div>
+  </div>
+
+  <div class="version-tag">BED CA2 ASSIGNMENT</div>
+</div>
+
+<script src="js/background.js" defer></script>
+<script src="js/login.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Mining // Users</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/common/theme.css" />
+  <link rel="stylesheet" href="css/common/layout.css" />
+  <link rel="stylesheet" href="css/common/forms.css" />
+  <link rel="stylesheet" href="css/common/run-detail.css" />
+  <link rel="stylesheet" href="css/users.css" />
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="app">
+
+  <!-- ── Top bar ── -->
+  <div class="topbar">
+    <div class="topbar-main">
+      <a class="game-title" href="menu.html"><img src="images/pickaxe.png" class="title-icon" alt="pickaxe"> SPACE MINING</a>
+      <div class="topbar-right">
+        <div class="player-badge" id="player-badge">MINER: ───────</div>
+        <button class="logout-btn" onclick="handleLogout()">LOGOUT</button>
+      </div>
+    </div>
+
+    <!-- Collapsible nav -->
+    <button class="nav-toggle" id="nav-toggle" onclick="toggleNav()">
+      <span class="arrow">▶</span>
+      <span>NAVIGATION MENU</span>
+    </button>
+    <div class="nav-drawer" id="nav-drawer">
+      <div class="nav-links">
+        <button class="nav-link" onclick="window.location.href='history.html'"><img src="images/nav-history.png" class="nav-icon" alt=""> HISTORY</button>
+        <button class="nav-link" onclick="window.location.href='account.html'"><img src="images/nav-account.png" class="nav-icon" alt=""> ACCOUNT</button>
+        <button class="nav-link active" disabled><img src="images/nav-users.png" class="nav-icon" alt=""> USERS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Main content ── -->
+  <div class="content">
+
+    <!-- BACK LINK -->
+    <a class="back-link" href="menu.html">◀ BACK TO MENU</a>
+
+    <!-- SEARCH -->
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">▸ SEARCH MINERS</span>
+        <span class="panel-meta" id="results-count-label">LOADING...</span>
+      </div>
+      <div class="panel-body">
+        <div class="search-row">
+          <input class="field-input" id="search-input" type="text" placeholder="SEARCH BY USERNAME..." autocomplete="off" />
+          <button class="search-icon-btn" onclick="runSearch()" title="Search" aria-label="Search">
+            <img src="images/users-search.png" alt="Search" class="search-icon-btn-img"
+                 onerror="this.replaceWith(document.createTextNode('SEARCH'))">
+          </button>
+        </div>
+        <div id="users-results">
+          <div class="users-loading">LOADING MINERS...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SELECTED PLAYER PROFILE -->
+    <div class="panel" id="profile-panel" style="display:none;">
+      <div class="panel-head">
+        <span class="panel-title">▸ MINER PROFILE</span>
+        <span class="panel-meta" id="selected-meta"></span>
+      </div>
+      <div class="panel-body">
+        <div class="profile-summary" id="profile-summary"></div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">BEST RUN</div>
+            <div class="stat-value" id="stat-best-run">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">TOTAL RUNS</div>
+            <div class="stat-value blue" id="stat-total-runs">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">BLOCKS MINED</div>
+            <div class="stat-value green" id="stat-blocks">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">LIFETIME <span class="btc">₿</span></div>
+            <div class="stat-value purple" id="stat-money">-</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SELECTED PLAYER RUN HISTORY -->
+    <div class="panel" id="runs-panel" style="display:none;">
+      <div class="panel-head">
+        <span class="panel-title">▸ RUN HISTORY</span>
+        <span class="panel-meta" id="runs-count-label"></span>
+      </div>
+      <div class="panel-body">
+        <div id="player-runs-list"></div>
+      </div>
+    </div>
+
+    <!-- SELECTED RUN DETAIL -->
+    <div class="panel" id="detail-panel" style="display:none;">
+      <div class="panel-head">
+        <span class="panel-title">▸ RUN DETAIL</span>
+        <span class="panel-meta" id="detail-meta"></span>
+      </div>
+      <div class="panel-body">
+        <div id="detail-content">
+          <div class="detail-placeholder">SELECT A RUN ABOVE TO VIEW FULL DETAILS.</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- .content -->
+</div><!-- .app -->
+
+<script src="js/background.js" defer></script>
+<script src="js/common/api.js" defer></script>
+<script src="js/common/layout.js" defer></script>
+<script src="js/common/runs.js" defer></script>
+<script src="js/users.js" defer></script>
+</body>
+</html>

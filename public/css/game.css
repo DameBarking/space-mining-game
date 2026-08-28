@@ -1,0 +1,289 @@
+.top-half {
+    flex: 1 1 50%;
+    display: flex;
+    gap: 16px;
+    min-height: 0;
+}
+
+.bottom-half {
+    flex: 1 1 50%;
+    display: flex;
+    min-height: 0;
+}
+
+.bottom-half .panel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.bottom-half .panel-body {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.sessions-half {
+    flex: 0 0 260px;
+    display: flex;
+    min-height: 0;
+}
+
+.sessions-half .panel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.sessions-half .panel-body {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.map-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.map-panel .panel-body {
+    flex: 1;
+    min-height: 0;
+}
+
+.maps-body {
+    padding: 16px 0 16px 16px;
+    height: 100%;
+}
+
+.maps-scroller {
+    display: flex;
+    flex-direction: row;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: visible;
+    height: 100%;
+    padding-bottom: 10px;
+    padding-right: 16px;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--panel-border) transparent;
+}
+
+.maps-scroller::-webkit-scrollbar {
+    height: 4px;
+}
+.maps-scroller::-webkit-scrollbar-track {
+    background: transparent;
+}
+.maps-scroller::-webkit-scrollbar-thumb {
+    background: var(--panel-border);
+}
+
+.map-card {
+    flex: 0 0 auto;
+    width: 220px;
+    background: #070712;
+    border: 2px solid var(--panel-border);
+    box-shadow: inset 1px 1px 0 #000;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition:
+        border-color 0.15s,
+        box-shadow 0.15s,
+        transform 0.1s;
+    position: relative;
+    overflow: hidden;
+}
+
+.map-card:hover {
+    border-color: var(--energy);
+    box-shadow:
+        inset 1px 1px 0 #000,
+        0 0 12px rgba(79, 195, 247, 0.25);
+    transform: translateY(-2px);
+}
+
+.map-card.is-locked {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.map-card.is-locked:hover {
+    border-color: var(--panel-border);
+    box-shadow: inset 1px 1px 0 #000;
+    transform: none;
+}
+
+.map-card-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: #000010;
+    border-bottom: 2px solid var(--panel-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.map-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+}
+
+.map-card-image .img-fallback {
+    font-family: var(--pixel);
+    font-size: 7px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    text-align: center;
+    padding: 8px;
+}
+
+.map-card-body {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.map-card-name {
+    font-family: var(--pixel);
+    font-size: 9px;
+    color: var(--gold);
+    text-shadow: 0 0 6px rgba(245, 200, 66, 0.3);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.map-card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.map-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.map-detail-val {
+    font-family: var(--pixel);
+    font-size: 8px;
+    color: var(--text);
+}
+
+.map-detail-val.blue {
+    color: var(--energy);
+}
+
+.map-ores-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-top: 1px solid var(--panel-border);
+    padding-top: 8px;
+}
+
+.map-ores-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.ore-chip {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    background: #0d0d1a;
+    border: 1px solid var(--panel-border);
+    padding: 2px 5px;
+}
+
+.ore-chip-icon {
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.ore-icon-placeholder {
+    width: 12px;
+    height: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--pixel);
+    font-size: 6px;
+    color: var(--text-dim);
+    background: #000010;
+    border: 1px solid var(--panel-border);
+}
+
+.ore-chip-label {
+    font-family: var(--pixel);
+    font-size: 6px;
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+}
+
+.map-card-footer {
+    margin-top: auto;
+}
+
+.map-play-btn {
+    width: 100%;
+    font-size: 7px;
+    padding: 6px;
+}
+
+.map-lock-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 5, 15, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--pixel);
+    font-size: 8px;
+    color: var(--danger);
+    letter-spacing: 1px;
+    text-align: center;
+    padding: 10px;
+}
+
+.run-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+@media (max-width: 700px) {
+    .run-stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.stat-value.red {
+    color: var(--danger);
+    text-shadow: 0 0 8px rgba(255, 68, 68, 0.4);
+}
+
+.quota-banner {
+    margin-top: 14px;
+    border: 2px solid var(--danger);
+    background: rgba(255, 68, 68, 0.08);
+    color: var(--danger);
+    font-family: var(--pixel);
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-align: center;
+    padding: 8px;
+    animation: alertPulse 1.2s ease-in-out infinite;
+}

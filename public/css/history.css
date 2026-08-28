@@ -1,0 +1,4 @@
+.history-view-btn.is-selected {
+  border-color: var(--gold);
+  color: var(--gold);
+}

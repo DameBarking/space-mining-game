@@ -1,0 +1,54 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --void: #0a0a1a;
+    --panel: #12122a;
+    --panel-light: #1e1e42;
+    --panel-border: #2a2a5e;
+    --panel-border-light: #4a4a8e;
+    --gold: #f5c842;
+    --gold-dim: #b8942e;
+    --energy: #4fc3f7;
+    --text: #c0c0d0;
+    --text-dim: #5a5a7a;
+    --danger: #ff4444;
+    --success: #44ff88;
+    --pixel: "Press Start 2P", monospace;
+    --mono: "Courier New", monospace;
+    --scanline-alpha: 0.06;
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, var(--scanline-alpha)) 2px,
+        rgba(0, 0, 0, var(--scanline-alpha)) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+.title-icon {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    vertical-align: middle;
+    image-rendering: pixelated;
+}

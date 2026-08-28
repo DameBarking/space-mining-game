@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Mining // Account</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/common/theme.css" />
+  <link rel="stylesheet" href="css/common/layout.css" />
+  <link rel="stylesheet" href="css/common/forms.css" />
+  <link rel="stylesheet" href="css/account.css" />
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="app">
+
+  <!-- ── Top bar ── -->
+  <div class="topbar">
+    <div class="topbar-main">
+      <a class="game-title" href="menu.html"><img src="images/pickaxe.png" class="title-icon" alt="pickaxe"> SPACE MINING</a>
+      <div class="topbar-right">
+        <div class="player-badge" id="player-badge">MINER: ───────</div>
+        <button class="logout-btn" onclick="handleLogout()">LOGOUT</button>
+      </div>
+    </div>
+
+    <!-- Collapsible nav -->
+    <button class="nav-toggle" id="nav-toggle" onclick="toggleNav()">
+      <span class="arrow">▶</span>
+      <span>NAVIGATION MENU</span>
+    </button>
+    <div class="nav-drawer" id="nav-drawer">
+      <div class="nav-links">
+        <button class="nav-link" onclick="window.location.href='history.html'"><img src="images/nav-history.png" class="nav-icon" alt=""> HISTORY</button>
+        <button class="nav-link active" disabled><img src="images/nav-account.png" class="nav-icon" alt=""> ACCOUNT</button>
+        <button class="nav-link" onclick="window.location.href='users.html'"><img src="images/nav-users.png" class="nav-icon" alt=""> USERS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Main content ── -->
+  <div class="content">
+
+    <!-- BACK LINK -->
+    <a class="back-link" href="menu.html">◀ BACK TO MENU</a>
+
+    <!-- PROFILE -->
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">▸ PROFILE</span>
+        <span class="panel-meta" id="member-since-label">LOADING...</span>
+      </div>
+      <div class="panel-body">
+        <div class="msg" id="profile-msg"></div>
+
+        <div class="field-group">
+          <label class="field-label" for="account-username">USERNAME</label>
+          <input class="field-input" id="account-username" type="text" placeholder="miner_x99" autocomplete="username" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="account-email">EMAIL</label>
+          <input class="field-input" id="account-email" type="email" placeholder="you@station.net" autocomplete="email" />
+        </div>
+
+        <button class="btn-primary" id="save-btn" onclick="handleSaveProfile()">✓ SAVE CHANGES</button>
+      </div>
+    </div>
+
+    <!-- PASSWORD -->
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">▸ CHANGE PASSWORD</span>
+      </div>
+      <div class="panel-body">
+        <div class="msg" id="password-msg"></div>
+
+        <div class="field-group">
+          <label class="field-label" for="current-password">CURRENT PASSWORD</label>
+          <input class="field-input" id="current-password" type="password" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="new-password">NEW PASSWORD</label>
+          <input class="field-input" id="new-password" type="password" placeholder="••••••••" autocomplete="new-password" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="confirm-password">CONFIRM NEW PASSWORD</label>
+          <input class="field-input" id="confirm-password" type="password" placeholder="••••••••" autocomplete="new-password" />
+        </div>
+
+        <button class="btn-primary" id="password-btn" onclick="handleChangePassword()">✓ UPDATE PASSWORD</button>
+      </div>
+    </div>
+
+    <!-- DANGER ZONE -->
+    <div class="panel danger-panel">
+      <div class="panel-head">
+        <span class="panel-title danger">▸ DANGER ZONE</span>
+      </div>
+      <div class="panel-body">
+        <p class="danger-warning">
+          DELETING YOUR ACCOUNT PERMANENTLY ERASES YOUR PROFILE AND EVERY RUN, SESSION, AND
+          INVENTORY RECORD ATTACHED TO IT. THIS CANNOT BE UNDONE.
+        </p>
+
+        <div class="msg" id="delete-msg"></div>
+
+        <div class="field-group">
+          <label class="field-label" for="confirm-username">TYPE YOUR USERNAME TO CONFIRM</label>
+          <input class="field-input" id="confirm-username" type="text" placeholder="miner_x99" autocomplete="off" />
+        </div>
+
+        <button class="btn-danger" id="delete-btn" onclick="handleDeleteAccount()">⚠ DELETE ACCOUNT</button>
+      </div>
+    </div>
+
+  </div><!-- .content -->
+
+</div><!-- .app -->
+
+<script src="js/background.js" defer></script>
+<script src="js/common/api.js" defer></script>
+<script src="js/common/layout.js" defer></script>
+<script src="js/account.js" defer></script>
+</body>
+</html>

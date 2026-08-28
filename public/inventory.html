@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Mining // Inventory</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/common/theme.css" />
+  <link rel="stylesheet" href="css/common/dock.css" />
+  <link rel="stylesheet" href="css/common/tooltip.css" />
+  <link rel="stylesheet" href="css/common/item-card.css" />
+  <link rel="stylesheet" href="css/common/tutorial.css" />
+  <link rel="stylesheet" href="css/inventory.css" />
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="app">
+
+  <!-- ── Minimal top bar: no game name, no nav menu ── -->
+  <div class="topbar">
+    <div class="topbar-main">
+      <div class="player-badge" id="player-badge">MINER: ───────</div>
+      <div class="topbar-right">
+        <div class="run-money-badge" id="run-money-badge"><span class="btc">₿</span>-</div>
+        <button class="logout-btn" onclick="handleLogout()">LOGOUT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Inventory scene ── -->
+  <div class="inventory-scene">
+
+    <div class="inventory-panel">
+      <div class="panel-head">
+        <span class="panel-title">▸ INVENTORY</span>
+        <span class="panel-meta" id="inventory-meta">LOADING...</span>
+      </div>
+
+      <!-- Category filter -->
+      <div class="inv-filter-row">
+        <button class="inv-filter-btn filter-tab-hover-active active" data-category="all" onclick="selectCategory('all')">ALL</button>
+        <button class="inv-filter-btn filter-tab-hover-active" data-category="tool" onclick="selectCategory('tool')">TOOLS</button>
+        <button class="inv-filter-btn filter-tab-hover-active" data-category="consumable" onclick="selectCategory('consumable')">CONSUMABLES</button>
+        <button class="inv-filter-btn filter-tab-hover-active" data-category="upgrade" onclick="selectCategory('upgrade')">UPGRADES</button>
+      </div>
+
+      <div class="panel-body inv-body">
+        <div class="inventory-grid" id="inventory-grid">
+          <div class="inv-loading">LOADING INVENTORY...</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- .inventory-scene -->
+
+</div><!-- .app -->
+
+<!-- ── Feedback toast ── -->
+<div class="shop-toast" id="shop-toast"></div>
+
+<div class="item-tooltip" id="item-tooltip"
+     onmouseenter="cancelHideTooltip()" onmouseleave="hideTooltip()"></div>
+
+<!-- ── Floating dock: bottom-left — GAME / SHOP / QUIT ── -->
+<div class="floating-dock">
+  <button class="float-btn" id="game-btn" onclick="goToGame()" title="Back to game">
+    <img src="images/game-button.png" alt="Game" class="float-btn-img"
+         onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'float-btn-img-fallback',textContent:'🎮'}))">
+    <span class="float-btn-label">GAME</span>
+  </button>
+
+  <button class="float-btn" id="shop-btn" onclick="goToShop()" title="Go to shop">
+    <img src="images/shop-button.png" alt="Shop" class="float-btn-img"
+         onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'float-btn-img-fallback',textContent:'🛒'}))">
+    <span class="float-btn-label">SHOP</span>
+  </button>
+
+  <button class="float-btn float-btn-quit" id="quit-btn" onclick="openQuitModal()" title="Quit to menu">
+    <img src="images/quit-button.png" alt="Quit" class="float-btn-img"
+         onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'float-btn-quit-icon',textContent:'✕'}))">
+    <span class="float-btn-label">QUIT</span>
+  </button>
+</div>
+
+<script src="js/background.js" defer></script>
+<script src="js/common/api.js" defer></script>
+<script src="js/common/dock.js" defer></script>
+<script src="js/common/tooltip.js" defer></script>
+<script src="js/common/items.js" defer></script>
+<script src="js/common/toast.js" defer></script>
+<script src="js/common/blocks.js" defer></script>
+<script src="js/inventory.js" defer></script>
+<script src="js/common/tutorial.js" defer></script>
+</body>
+</html>

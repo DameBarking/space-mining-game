@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Mining // History</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/common/theme.css" />
+  <link rel="stylesheet" href="css/common/layout.css" />
+  <link rel="stylesheet" href="css/common/run-detail.css" />
+  <link rel="stylesheet" href="css/history.css" />
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="app">
+
+  <!-- ── Top bar ── -->
+  <div class="topbar">
+    <div class="topbar-main">
+      <a class="game-title" href="menu.html"><img src="images/pickaxe.png" class="title-icon" alt="pickaxe"> SPACE MINING</a>
+      <div class="topbar-right">
+        <div class="player-badge" id="player-badge">MINER: ───────</div>
+        <button class="logout-btn" onclick="handleLogout()">LOGOUT</button>
+      </div>
+    </div>
+
+    <!-- Collapsible nav -->
+    <button class="nav-toggle" id="nav-toggle" onclick="toggleNav()">
+      <span class="arrow">▶</span>
+      <span>NAVIGATION MENU</span>
+    </button>
+    <div class="nav-drawer" id="nav-drawer">
+      <div class="nav-links">
+        <button class="nav-link active" disabled><img src="images/nav-history.png" class="nav-icon" alt=""> HISTORY</button>
+        <button class="nav-link" onclick="window.location.href='account.html'"><img src="images/nav-account.png" class="nav-icon" alt=""> ACCOUNT</button>
+        <button class="nav-link" onclick="window.location.href='users.html'"><img src="images/nav-users.png" class="nav-icon" alt=""> USERS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Main content ── -->
+  <div class="content">
+
+    <!-- BACK LINK -->
+    <a class="back-link" href="menu.html">BACK TO MENU</a>
+
+    <!-- ALL RUNS -->
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">▸ RUN HISTORY</span>
+        <span class="panel-meta" id="history-count-label">LOADING...</span>
+      </div>
+      <div class="panel-body">
+        <div id="history-list">
+          <div class="history-loading">LOADING RUNS...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RUN DETAIL -->
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">▸ RUN DETAIL</span>
+        <span class="panel-meta" id="detail-meta"></span>
+      </div>
+      <div class="panel-body">
+        <div id="detail-content">
+          <div class="detail-placeholder">SELECT A RUN ABOVE TO VIEW FULL DETAILS.</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- .content -->
+</div><!-- .app -->
+
+<script src="js/background.js" defer></script>
+<script src="js/common/api.js" defer></script>
+<script src="js/common/layout.js" defer></script>
+<script src="js/common/runs.js" defer></script>
+<script src="js/history.js" defer></script>
+</body>
+</html>
